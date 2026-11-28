@@ -14,6 +14,23 @@ SQLAlchemy models using Python property decorators and `@validates()` methods.
 You’ll enforce field constraints such as uniqueness, length, and conditional logic,
 all of which align with typical business rules you'd encounter in production.
 
+## Validation Rules
+
+The models validate values when their attributes are assigned:
+
+| Model | Attribute | Rule |
+| --- | --- | --- |
+| `Author` | `name` | Required and unique |
+| `Author` | `phone_number` | If provided, exactly ten digits |
+| `Post` | `content` | At least 250 characters |
+| `Post` | `summary` | At most 250 characters; optional |
+| `Post` | `category` | `Fiction` or `Non-Fiction` |
+| `Post` | `title` | Must include `Won't Believe`, `Secret`, `Top`, or `Guess` |
+
+Invalid assigned values raise `ValueError` before the record is persisted.
+The database's unique constraint on author names also protects against duplicate
+values at commit time.
+
 ## Tools & Resources
 
 - [GitHub Repo](https://github.com/learn-co-curriculum/flask-sqlalchemy-validations-lab)
@@ -30,13 +47,19 @@ enter the virtual environment.
 pipenv install && pipenv shell
 ```
 
-This project has starter code for a couple of models, `Author` and `Post`. To
-get create the database from the initial migration, run:
+This project includes models for `Author` and `Post`. To create the database
+from the initial migration, run:
 
 ```console
 $ cd server
 $ flask db upgrade
 $ python seed.py
+```
+
+Run the model validation tests from the project root with:
+
+```console
+pytest -x
 ```
 
 ## Instructions
